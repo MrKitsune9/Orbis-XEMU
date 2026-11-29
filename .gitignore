@@ -1,0 +1,14 @@
+# the translated code: a game's own code as C / compiled (scripts/aot-console.sh) - never commit
+*.elf
+*.oelf
+*.pkg
+*.tar
+aot-data/
+art/preview/
+build/
+clips/
+logs/
+modules/
+out/
+out/aot/
+tests/out/
