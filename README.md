@@ -21,8 +21,14 @@ O que mudou em relação ao v00.27 + ps4-kit separados:
 - `zlib` ganhou receita própria (`scripts/build-deps.sh`), e o suporte a `/net` (SMB/NFS) ficou **desligado**
   (`port/CMakeLists.txt`), porque libsmb2/libnfs vinham do mesmo sysroot de outro projeto e o xemu não usa;
 - um `build.sh` na raiz roda tudo, e funciona do Git Bash chamando o WSL;
-- nome no PS4: **Orbis XEMU**; ícone novo (`scripts/make-art.py` refaz). O Title ID continua `XEMU00001`, então
+- nome no PS4: **Orbis XEMU**, com o logo próprio (`sce_sys/icon0.png` 512x512 e `pic1.png` 1920x1080). O Title ID continua `XEMU00001`, então
   instala por cima do xemu-ps4 e mantém `/data/xemu`.
+
+- **menu próprio**: lista de jogos no estilo do Orbis Eden / Orbis Kyty (barra de título, linha selecionada, rodapé com
+  botões e créditos) nas cores do Xbox clássico, com a capa do jogo ao lado, e uma tela de configurações em grupos
+  (jogo, vídeo, áudio, desempenho, avançado, sistema) com a explicação de cada opção. Fica em `menu/ui-ps4/`
+  (`ps4-theme.h`, `ps4-launcher.cc`, `ps4-hud.cc`) e o `build.sh xemu` copia por cima dos arquivos do porte
+  (`scripts/apply-menu.sh`). Para mudar cores, textos ou layout, edite esses arquivos.
 
 ## Compilar (Windows: Git Bash + WSL2)
 

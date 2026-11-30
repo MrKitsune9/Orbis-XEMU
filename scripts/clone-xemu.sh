@@ -43,4 +43,5 @@ if [ "${1:-}" != --no-patch ]; then
     git apply --index "$XEMUPS4/patches/xemu-ps4.patch"
     git -c user.name=xemu-ps4 -c user.email=xemu-ps4@localhost commit -q -m "xemu-ps4: the PS4 port"
     git log -1 --format='%h %s'
+    bash "$HERE/apply-menu.sh"
 fi

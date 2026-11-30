@@ -10,6 +10,8 @@ B="$XEMU_BUILD"
 if [ ! -f "$B/build.ninja" ] || [ "${1:-}" = reconfigure ]; then
     bash "$HERE/logrun.sh" configure bash "$HERE/configure-xemu.sh" || { tail -30 "$PSB/logs/configure.log"; exit 1; }
 fi
+# Orbis XEMU's menu over the port's ui/ps4 files (menu/ui-ps4)
+bash "$HERE/apply-menu.sh"
 # stropts.h and sys/ioctl.h clash in the OpenOrbis headers: curl's if2ip.c includes both (idempotent)
 for d in "$XEMU_SRC"/subprojects/curl-*/; do
     [ -d "$d" ] && grep -rlE "^#[[:space:]]*include <stropts.h>" "$d/lib" "$d/src" 2>/dev/null |
